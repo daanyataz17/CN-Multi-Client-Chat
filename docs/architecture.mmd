@@ -1,0 +1,17 @@
+flowchart LR
+    subgraph Clients[Client devices]
+      A[Client A\nTkinter GUI]
+      B[Client B\nTkinter GUI]
+      C[Client C\nTkinter GUI]
+    end
+    S[Central TCP Server\naccept loop + client threads]
+    P[Protocol framing\n4-byte length + JSON header + payload]
+    L[(server.log)]
+    R1[(received/)]
+    A <--> |TCP socket| S
+    B <--> |TCP socket| S
+    C <--> |TCP socket| S
+    S --- P
+    S --> L
+    B --> R1
+    C --> R1

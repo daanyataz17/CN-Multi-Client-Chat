@@ -1,0 +1,21 @@
+flowchart TD
+    A([Start]) --> B[Start server and bind IP/port]
+    B --> C[Listen for TCP connections]
+    C --> D[Accept client and create handler thread]
+    D --> E[Receive hello and validate username]
+    E --> F{Username valid and unique?}
+    F -- No --> G[Send error and close connection]
+    F -- Yes --> H[Register client and update online list]
+    H --> I[Receive framed application packet]
+    I --> J{Packet type}
+    J -- chat --> K{Starts with /pm?}
+    K -- Yes --> M[Send private message to recipient]
+    K -- No --> N[Broadcast to connected clients]
+    J -- file --> O[Validate size and relay exact payload bytes]
+    J -- ping --> P[Return pong for RTT]
+    J -- quit/disconnect --> Q[Remove client and update user list]
+    M --> I
+    N --> I
+    O --> I
+    P --> I
+    Q --> C
